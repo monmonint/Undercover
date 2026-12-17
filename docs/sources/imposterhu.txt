@@ -1,0 +1,376 @@
+Jeu de l’imposteur : générateur de mots et de paires
+IMPOSTEUR
+Jeu de soirée sur un seul téléphone
+Règles du jeu
+FAQ
+Blog
+🇫🇷
+Français
+Télécharger
+Imposteur : Jeu de Bluff
+Générateur de mots pour le jeu de l’imposteur
+Un clic, et tu obtiens un mot au hasard pour ta prochaine manche. Passe en mode paires pour la version Undercover, où l’imposteur reçoit un mot voisin mais différent. Choisis une catégorie, copie le résultat et joue.
+En bref
+Un générateur de mots pour le jeu de l’imposteur te donne un mot secret au hasard à chaque manche. Choisis une catégorie, clique sur Nouveau mot, puis écris le mot sur des papiers, une croix pour l’imposteur. En mode paires, l’équipe reçoit un mot et l’imposteur un mot proche, mais différent.
+Un mot
+Paire de mots
+Catégorie
+Toutes les catégories
+Animaux
+Nourriture
+Cuisine française
+Objets
+Lieux
+Métiers
+Sports
+Nature
+Technologie
+Films
+Abstrait
+Situations
+Culture
+Vie quotidienne
+Choisis une catégorie et clique sur le bouton pour obtenir ton premier mot.
+Nouveau mot
+Copier
+Tous les mots du générateur
+La liste complète, si tu préfères l’imprimer, la parcourir ou choisir les mots à la main. Chaque mot est assez courant pour que tout le groupe le connaisse.
+Animaux
+Chien, Chat, Éléphant, Lion, Pingouin, Cheval, Lapin, Grenouille, Ours, Aigle, Vache, Escargot, Hérisson, Requin, Hibou
+Nourriture
+Pizza, Hamburger, Crêpe, Baguette, Fromage, Soupe, Gâteau, Glace, Œuf, Miel, Frites, Croissant, Spaghetti, Chocolat, Pomme
+Cuisine française
+Raclette, Fondue, Bœuf bourguignon, Cassoulet, Galette des rois, Croque-monsieur, Quiche lorraine, Tarte Tatin, Bouillabaisse, Macaron, Pain au chocolat, Choucroute, Crème brûlée, Camembert, Cuisses de grenouille
+Objets
+Parapluie, Horloge, Lunettes, Clé, Oreiller, Miroir, Échelle, Bougie, Valise, Pinceau, Brosse à dents, Ciseaux, Téléphone, Chapeau, Lampe
+Lieux
+Plage, École, Hôpital, Aéroport, Marché, Cinéma, Cuisine, Forêt, Montagne, Musée, Piscine, Boulangerie, Gare, Zoo, Bibliothèque, Tour Eiffel, Mont-Saint-Michel, Château de Versailles, Côte d’Azur, Métro parisien, Arc de Triomphe, Gorges du Verdon, Disneyland Paris, Camping, Bistrot, Marché de Noël, Dune du Pilat, Chamonix, Aire d’autoroute, Bateau-mouche
+Métiers
+Pilote, Chef cuisinier, Pompier, Dentiste, Bibliothécaire, Archéologue, Facteur, Juge, Détective, Architecte, Vétérinaire, Sommelier, Boulanger, Coiffeur
+Sports
+Water-polo, Escrime, Tir à l’arc, Curling, Gymnastique, Aviron, Surf, Échecs, Triathlon, Rugby, Pétanque, Judo
+Nature
+Cascade, Glacier, Volcan, Désert, Arc-en-ciel, Grotte, Marécage, Récif corallien, Orage, Dune, Geyser, Marée
+Technologie
+Drone, Robot aspirateur, Chargeur, Mot de passe, GPS, Montre connectée, Imprimante, Box internet, Appareil photo, Code, Casque VR, Trottinette électrique
+Films
+Titanic, Le Roi lion, Astérix et Obélix, Les Visiteurs, Intouchables, Bienvenue chez les Ch’tis, Ratatouille, Harry Potter, Le Fabuleux Destin d’Amélie Poulain, Taxi, La Reine des neiges, Jurassic Park
+Abstrait
+Nostalgie, Patience, Chance, Secret, Mensonge, Silence, Adieu, Routine, Tentation, Confiance, Jalousie, Rumeur
+Situations
+Entretien d’embauche, Déménagement, Premier rendez-vous, Attente à l’aéroport, Réunion d’anciens élèves, Semaine de partiels, File d’attente, Remise des diplômes, Station de lavage, Salle d’attente du dentiste, Panne de réveil, Repas de famille
+Culture
+Opéra, Graffiti, Origami, Karaoké, Carnaval, Ballet, Cirque, Podcast, Comédie musicale, Tatouage, Stand-up, Bande dessinée
+Vie quotidienne
+Apéro, Bise, Grève, Bac, Pont de mai, Tour de France, 14 Juillet, Fête de la musique, Chandeleur, Brocante, Rentrée, Soldes, Cantine, Réveillon, Carte Vitale
+Paires de mots pour la version Undercover
+Le premier mot va à l’équipe, le second à l’imposteur. Les deux appartiennent au même univers, mais diffèrent par un détail important.
+Boire et manger
+Café
+/
+Thé
+Pizza
+/
+Burger
+Crêpe
+/
+Gaufre
+Citron
+/
+Orange
+Croissant
+/
+Pain au chocolat
+Raclette
+/
+Fondue
+Baguette
+/
+Brioche
+Gâteau d’anniversaire
+/
+Gâteau de mariage
+Bière
+/
+Vin
+Animaux et nature
+Chat
+/
+Chien
+Lion
+/
+Tigre
+Neige
+/
+Pluie
+Lune
+/
+Soleil
+Lever de soleil
+/
+Coucher de soleil
+Zoo
+/
+Ferme
+Grenouille
+/
+Lézard
+Lieux et voyages
+Plage
+/
+Piscine
+Hôtel
+/
+Hôpital
+Bibliothèque
+/
+Librairie
+Paris
+/
+Rome
+Train
+/
+Bus
+Camping
+/
+Glamping
+Mer
+/
+Montagne
+Vie quotidienne
+Mariage
+/
+Fête d’anniversaire
+Médecin
+/
+Infirmier
+Dentiste
+/
+Coiffeur
+Examen
+/
+Entretien d’embauche
+Douche
+/
+Bain
+Stylo
+/
+Crayon
+Salle de sport
+/
+Cours de yoga
+Groupe WhatsApp
+/
+E-mail
+Pompier
+/
+Policier
+Loisirs et culture pop
+Netflix
+/
+Cinéma
+Guitare
+/
+Violon
+Piano
+/
+Clavier
+Football
+/
+Rugby
+Ski
+/
+Snowboard
+Harry Potter
+/
+Le Seigneur des anneaux
+Spider-Man
+/
+Batman
+Fantôme
+/
+Zombie
+Pirate
+/
+Viking
+Noël
+/
+Nouvel An
+Comment utiliser le générateur pour une vraie partie
+1
+Choisis Un mot pour le jeu classique, ou Paire de mots pour la version Undercover avec deux mots voisins.
+2
+Sélectionne une catégorie, ou laisse Toutes les catégories pour plus de surprise. Annoncer la catégorie à voix haute facilite la vie de l’imposteur.
+3
+Clique sur Nouveau mot. Celui qui anime écrit le mot sur autant de papiers qu’il y a de joueurs, et une croix sur un seul papier à la place du mot.
+4
+Plie les papiers, mélange-les et laisse chacun en piocher un. En mode paires, le mot de l’équipe va sur tous les papiers sauf un, et le mot de l’imposteur sur le dernier.
+5
+Donnez à tour de rôle un indice d’un seul mot, débattez, votez, puis révélez. Le déroulé complet est expliqué dans les
+règles du jeu de l’imposteur
+.
+Pas envie de papiers ? L’application
+Imposteur : Jeu de Bluff
+distribue les mots secrets et le rôle d’imposteur sur un seul téléphone, avec plus de 300 mots en français répartis en dix catégories. Pour fouiller avant de jouer, la liste des
+mots pour le jeu de l’imposteur
+regorge d’idées, et l’article
+Jeu de l’imposteur (Undercover) : règles, mots et astuces
+résume tout.
+Questions fréquentes
+Qu’est-ce qu’un générateur de mots pour le jeu de l’imposteur ?
+C’est un outil qui choisit au hasard un mot secret, ou une paire de mots voisins, pour un jeu de bluff de type imposteur ou Undercover. Il évite à celui qui anime d’inventer des mots en pleine partie et garde les manches variées.
+Comment obtenir un mot au hasard pour le jeu de l’imposteur ?
+Choisis une catégorie ou laisse Toutes les catégories, puis clique sur Nouveau mot. Chaque clic en donne un autre. Le bouton Copier te permet de coller le mot dans une discussion ou de le recopier sur un papier.
+Que sont les paires de mots et quand les utiliser ?
+Dans la version à deux mots, façon Undercover, l’équipe reçoit un mot et l’imposteur un mot proche mais différent, par exemple Café et Thé. C’est idéal quand tu veux que l’imposteur passe inaperçu un moment, sans savoir qu’il est l’intrus.
+Quelle catégorie choisir pour une première partie ?
+Animaux, Nourriture et Lieux sont les plus faciles, car tout le monde y associe plein d’idées. Passe à Abstrait ou à Situations quand le groupe a déjà fait quelques manches.
+Peut-on jouer sans l’application ?
+Oui. Génère un mot, écris-le sur des papiers et marque un papier d’une croix pour l’imposteur. L’application est simplement plus rapide : elle distribue les rôles en privé et gère le chrono et le vote.
+Les mots sont-ils les mêmes que dans l’application ?
+Ils viennent du même type de liste que le jeu, écrite pour un public francophone, avec une sélection bien française. L’application contient plus de 300 mots répartis en dix catégories.
+Pour aller plus loin
+Jeu de l’imposteur (Undercover) : règles, mots et astuces
+→
+Mots pour le jeu de l’imposteur : 200+ idées
+→
+Règles du jeu de l’imposteur
+→
+Jeu de mime : mots et idées
+→
+Envie d’essayer tout de suite ?
+Le jeu de l’imposteur est gratuit, marche sans connexion et se joue dès trois joueurs.
+Imposteur : Jeu de Bluff
+Télécharger gratuitement
+IMPOSTEUR
+Le jeu de l’imposteur sur un seul téléphone
+Un jeu de l’imposteur pour iPhone et Android. Un téléphone, trois à dix joueurs, un mot secret et un imposteur.
+App Store
+Google Play
+Le jeu
+Accueil
+Règles du jeu
+Télécharger
+Blog
+Plus
+FAQ
+Confidentialité
+Contact
+Langues
+🇭🇺
+Magyar
+🇬🇧
+English
+🇪🇸
+Español
+🇮🇹
+Italiano
+🇩🇪
+Deutsch
+🇵🇱
+Polski
+🇧🇷
+Português (Brasil)
+🇫🇷
+Français
+🇹🇷
+Türkçe
+🇳🇱
+Nederlands
+🇯🇵
+日本語
+🇰🇷
+한국어
+🇹🇼
+繁體中文
+🇸🇦
+العربية
+🇮🇩
+Bahasa Indonesia
+🇸🇪
+Svenska
+🇩🇰
+Dansk
+🇳🇴
+Norsk
+🇨🇿
+Čeština
+🇷🇺
+Русский
+🇷🇴
+Română
+🇺🇦
+Українська
+🇬🇷
+Ελληνικά
+🇫🇮
+Suomi
+🇭🇷
+Hrvatski
+Impostor by Guessy fait partie de la
+famille d'applications mobiles
+guessy
+Jeux de soirée by Guessy
+(
+iOS/Android
+)
+Cards by Guessy: Icebreakers
+(
+iOS/Android
+)
+Impostor in Our Midst: Bluff
+(
+iOS/Android
+)
+·
+vous êtes ici
+Guessy - Guess the words!
+(
+iOS/Android
+)
+Guessy Kids - Charades Party
+(
+iOS/Android
+)
+Je n'ai jamais by Guessy
+(
+iOS/Android
+)
+Grab The Phone Karaoke Duel
+(
+iOS/Android
+)
+Bedtime Stories AI: Contes
+(
+iOS/Android
+)
+Cards Junior: En famille
+(
+iOS/Android
+)
+Who Would You Rather Date?
+(
+Android
+)
+Scratchy
+(
+Android
+)
+Okostojás
+(
+Android
+)
+Nuji
+(
+Android
+)
+©
+2026
+imposter.hu ·
+Tous droits réservés.
+Imposteur
+·
+Jeu de soirée sur un seul téléphone
+Gratuit
+App Store
+Google Play

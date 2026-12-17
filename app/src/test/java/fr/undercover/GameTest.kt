@@ -1,0 +1,96 @@
+package fr.undercover
+
+import fr.undercover.data.WordImport
+import fr.undercover.game.GameConfig
+import fr.undercover.game.Phase
+import fr.undercover.game.Role
+import fr.undercover.game.Rules
+import fr.undercover.game.Winner
+import org.junit.Assert.*
+import org.junit.Test
+import kotlin.random.Random
+
+class GameTest {
+    private fun names(n: Int) = (1..n).map { "J" + it }
+
+    @Test fun distribution() {
+        val g = Rules.newGame(GameConfig(names(6), 1, true), "Chat" to "Tigre", Random(1))
+        assertEquals(1, g.players.count { it.role == Role.UNDERCOVER })
+        assertEquals(1, g.players.count { it.role == Role.MR_WHITE })
+        assertEquals(4, g.players.count { it.role == Role.CIVIL })
+        g.players.forEach {
+            when (it.role) {
+                Role.CIVIL -> assertEquals(g.civilWord, it.word)
+                Role.UNDERCOVER -> assertEquals(g.undercoverWord, it.word)
+                Role.MR_WHITE -> assertNull(it.word)
+            }
+        }
+        assertNotEquals(Role.MR_WHITE, g.players[g.starter].role)
+        assertNotEquals(Role.MR_WHITE, g.players[Rules.speakingOrder(g)[0]].role)
+    }
+
+    @Test fun validation() {
+        assertNotNull(Rules.validate(GameConfig(names(2), 1, false)))
+        assertNotNull(Rules.validate(GameConfig(names(4), 2, false)))
+        assertNull(Rules.validate(GameConfig(names(4), 1, false)))
+        assertNotNull(Rules.validate(GameConfig(names(4), 1, true)))
+        assertNull(Rules.validate(GameConfig(names(5), 1, true)))
+        assertNull(Rules.validate(GameConfig(names(4), 0, true)))
+        assertEquals(1, Rules.recommendedUndercovers(6))
+        assertEquals(2, Rules.recommendedUndercovers(7))
+    }
+
+    @Test fun civilsWinWhenAllIntrudersOut() {
+        var g = Rules.newGame(GameConfig(names(5), 1, false), "Chat" to "Tigre", Random(2))
+        val u = g.players.indexOfFirst { it.role == Role.UNDERCOVER }
+        g = Rules.eliminate(g, u)
+        assertEquals(Phase.END, g.phase)
+        assertEquals(Winner.CIVILS, g.winner)
+    }
+
+    @Test fun undercoversWinWhenEqualToCivils() {
+        var g = Rules.newGame(GameConfig(names(5), 1, false), "Chat" to "Tigre", Random(3))
+        val civils = g.players.indices.filter { g.players[it].role == Role.CIVIL }
+        g = Rules.eliminate(g, civils[0])
+        assertEquals(Phase.REVEAL, g.phase)
+        g = Rules.nextRound(Rules.eliminate(g, civils[1]))
+        // reste 2 civils + 1 undercover
+        assertNull(g.winner)
+        val c3 = g.players.indices.first { g.players[it].alive && g.players[it].role == Role.CIVIL }
+        g = Rules.eliminate(g, c3)
+        assertEquals(Winner.UNDERCOVERS, g.winner)
+    }
+
+    @Test fun mrWhiteGuess() {
+        var g = Rules.newGame(GameConfig(names(5), 1, true), "Chat" to "Tigre", Random(4))
+        val w = g.players.indexOfFirst { it.role == Role.MR_WHITE }
+        g = Rules.eliminate(g, w)
+        assertEquals(Phase.MR_WHITE_GUESS, g.phase)
+        val win = Rules.mrWhiteGuess(g, g.civilWord.uppercase() + " ")
+        assertEquals(Winner.MR_WHITE, win.winner)
+        val lose = Rules.mrWhiteGuess(g, "Banane")
+        assertNotEquals(Winner.MR_WHITE, lose.winner)
+        assertEquals(Phase.REVEAL, lose.phase)
+    }
+
+    @Test fun voteTie() {
+        val g = Rules.newGame(GameConfig(names(5), 1, false), "Chat" to "Tigre", Random(5)).copy(phase = Phase.VOTE)
+        val t = Rules.resolveVote(g, mapOf(0 to 1, 1 to 0))
+        assertEquals(Phase.TIE, t.phase)
+        assertEquals(listOf(0, 1), t.candidates)
+    }
+
+    @Test fun importFormats() {
+        val r = WordImport.parse("Café ; Thé\nPlage, Piscine\nChat / Tigre\nSki\tSnowboard\n\n# commentaire\nSeul")
+        assertEquals(4, r.pairs.size)
+        assertEquals(1, r.errors.size)
+        val j = WordImport.parse("[[\"Café\", \"Thé\"], {\"civil\": \"Plage\", \"undercover\": \"Piscine\"}]")
+        assertEquals(2, j.pairs.size)
+        assertEquals("Café", j.pairs[0].a)
+        val j2 = WordImport.parse("{\"paires\": [{\"a\": \"Ski\", \"b\": \"Snowboard\"}]}")
+        assertEquals(1, j2.pairs.size)
+        val dup = WordImport.parse("Thé ; Café\nCafé ; Thé")
+        assertEquals(1, dup.pairs.size)
+        assertEquals("Thé ; Café\n", WordImport.exportText(listOf(dup.pairs[0])))
+    }
+}

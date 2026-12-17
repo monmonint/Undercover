@@ -1,0 +1,177 @@
+Undercover
+Accueil
+Évènements
+S'enregistrer
+Connexion
+Discord
+Undercover
+Brain Game Zone
+::
+No Brain No Game
+::
+Vie du Forum
+::
+Propositions de Jeux
+Se connecter pour répondre
+Zeni
+Messages
+:
+800
+Date d'inscription
+:
+10/07/2018
+Age
+:
+34
+Mes Badges
+:
++
+Undercover
+Lun 11 Jan - 18:17:27
+Dans le monde des jeux cachés, je vous propose le petit dernier, Undercover. Un jeu fait normalement pour chiller en soirée (j'ai pu tester ça durant les périodes de Noël), mais j'avoue que je suis curieux de voir comment ça peut se faire ici.
+Donc
+Undercover
+est un jeu à rôles cachés. Les rôles sont divisés en 3 : Les
+Civils
+, les
+Undercovers
+et les
+Mr Wites
+.
+Le but des Civils est d'éliminer tous les Undercovers et Mrs White
+Le but des Undercovers et Mrs White et d'éliminer tous les Civils
+(et les Mrs White peuvent aussi gagner en trouvant le mot caché de la partie).
+Déroulement du jeu
+Au début de la partie, un mot est déterminé. Ce mot est donné aux Civils, et un mot proche est donné aux Undercovers (par exemple si le mot est "Loup", les Undercovers peuvent avoir "Renard"). Mais ni les civils, ni les undercovers connaissent leur rôle, ils obtiennent juste un mot.
+En revanche, les Mrs White ne reçoivent aucun mot : leur but est de deviner le mot en question.
+Une fois les rôles et les mots distribués, on commence une série de tours qui se déroulent comme suit :
+- A tour de rôle, tous les joueurs donnent un mot, en rapport avec le mot qu'ils ont obtenus. Par exemple dans notre exemple, ils peuvent dire "Animal", "Lune", "Chien", "Thiago" etc...
+La difficulté pour les Civils et les Undercovers étant que personne ne sait s'il possède le bon mot, et peut s'exposer s'il donne un mot d'apparence hors-sujet (genre si un undercover sort "roux", il sera direct suspecté alors que pour lui c'est legit). C'est pour ça qu'il vaux mieux donner un mot un peu vague...
+... Mais pas trop non plus ! Car les Mrs White, eux, n'ont pas de mot ! Et donc doivent essayer de proposer un mot qui colle bien avec ce qui a été dit (sachant que, quand on fait le tour de table, on commence toujours par un Civil/Undercover).
+- Une fois que tout le monde est passé, on passe à la période de débat/vote. Un peu comme un LG, vous pouvez discuter entre vous à coup de pavé pour determiner les Undercovers et Mrs White (ou pour les Undercovers, de se fondre dans la masse afin d'être les survivants à la fin).  Et une fois que ça vous semble bon, vous pouvez passer au vote. Celui qui a la majo est éliminé.
+- Si un Civil ou un Undercover sort, on passe au tour suivant (sauf s'il ne reste que des Civils, ou si les Undercovers sont en majorité). En revanche si c'est un Mr White qui sort, celui çi peut proposer ce qu'il semble être le mot du jeu. S'il a bon, il gagne la partie. Sinon, la partie continue et on passe au tour suivant.
+Voilà. C'est un jeu avec un méta-game très interessant, et plus accessible qu'un Secret Hitler.
+Maintenant, à voir si ça peut se fondre sur un forum (d'autant qu'un Mr White peut conclure la partie en un tour). Donc à voir si on peut rajouter des trucs pour faire durer le plaisir.
+Ce que je propose, si ça vous interesse, c'est qu'on fasse un de ces jours une démo en vocal, puis on voit pour MJ une partie sur le fofo.
+Voilà, j'attend vos avis
+Se connecter pour répondre
+Sauter vers:
+Sélectionner un forum
+|
+|--No Brain No Game
+|   |--Présentations
+|   |--Vie du Forum
+|       |--Topics officiels
+|       |--Propositions de Jeux
+|       |--Vie des membres
+|       |--Discussions & débats liés à BGZ
+|
+|--Jeux Challenge
+|   |--Grands Jeux
+|   |   |--Master Game
+|   |   |--Survivor
+|   |   |--The Genius
+|   |   |--Les Gérards de BGZ
+|   |
+|   |--Jeux de Stratégie et d'Alliances
+|   |   |--Diplomatie
+|   |   |--Rumble
+|   |   |--The Mini Genius
+|   |
+|   |--Jeux de Gestion
+|   |   |--7 Wonders
+|   |   |--Citadelles
+|   |   |--It's a Wonderful World
+|   |   |--Naval
+|   |   |--Panini
+|   |   |--Paper Tales
+|   |   |--Settlers
+|   |   |--Snake Synapse
+|   |   |--Space Explorers
+|   |
+|   |--Jeux à Débats et Rôles Cachés
+|   |   |--Loup-Garou
+|   |   |--Qui est la Taupe ?
+|   |   |--Résistance
+|   |   |--Secret Hitler
+|   |   |--Sporz
+|   |
+|   |--Jeux de Bluff
+|       |--Ambidex Game
+|       |--Bluffer
+|       |--Dixit
+|       |--Kooba
+|       |--Ready, Aim, Fire !
+|       |--Welcome to the Dungeon
+|
+|--Jeux Détente
+|   |--Jeux d'Enigmes
+|   |   |--Boîte à Énigmes
+|   |   |--Cluedo
+|   |   |--Code Names
+|   |   |--Concept
+|   |
+|   |--Jeux de Culture Générale
+|   |   |--4ème Duel
+|   |   |--Détention
+|   |   |--Money Drop
+|   |   |--N'Oubliez Pas Les Paroles
+|   |   |--Scrabble
+|   |   |--TLMVPSP
+|   |
+|   |--Jeux Créatifs et d'Imagination
+|   |   |--Jeux de Rôle
+|   |   |--Nomic
+|   |   |--Quiplash
+|   |   |--Texas Zombie
+|   |
+|   |--Jeux Inclassables
+|   |   |--BGZ Party
+|   |   |--Jeux en ligne
+|   |   |--Process of Elimination
+|   |   |--Qwixx
+|   |   |--Top Dog
+|   |   |--Session JDS
+|   |
+|   |--Activités
+|       |--Concours
+|       |--Rankdown
+|       |--Ask me anything
+|
+|--Grenier
+|--Archives jeux
+|   |--Nonary Game
+|   |--Twice
+|   |--Qui veut gagner des millions ?
+|   |--Blind Test Master
+|   |--Sherlock Holmes : Détective Conseil
+|   |--Labyrinth of Darkness
+|   |--Risk Legacy
+|   |--The Circle
+|   |--La Boule Temporelle
+|   |--Backward
+|
+|--Archives discussions
+|--Discussions générales
+|--TV, Film & Série
+|--Littérature
+|--Jeux de Société
+|--Jeux Vidéo
+|--Pokémon
+Permission de ce forum:
+Vous
+ne pouvez pas
+répondre aux sujets dans ce forum
+Accueil
+Créer un forum
+|
+©
+phpBB
+|
+Forum gratuit d'entraide
+|
+Signaler un abus
+|
+Cookies
+|
+Forumactif.com
