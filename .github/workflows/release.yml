@@ -32,7 +32,7 @@ jobs:
           "$APKSIGNER" verify --print-certs "$APK"
           FP=$("$APKSIGNER" verify --print-certs "$APK" | grep -i 'SHA-256 digest' | head -1 | awk '{print tolower($NF)}')
           echo "Empreinte : $FP"
-          if [ "$FP" != "c214333a6b2c768475aa641e980f3d399175fb2faa06c5618e9d1ada90ca05" ]; then
+          if [ "$FP" != "c214333a6b2c768475aa641e980f3d399175fb2fa0aa06c5618e9d1ada90ca05" ]; then
             echo "::error::La clé de signature n'est pas la clé permanente attendue !"
             exit 1
           fi
