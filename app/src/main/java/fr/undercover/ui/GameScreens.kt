@@ -19,6 +19,7 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -26,7 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -223,69 +224,37 @@ private fun DescribeScreen(app: AppState, g: GameState) {
 
 @Composable
 private fun VoteScreen(app: AppState, g: GameState) {
-    val voters = Rules.aliveIndices(g)
     val targets = Rules.voteTargets(g)
-    val votes = remember(g.round, g.candidates) { mutableStateMapOf<Int, Int>() }
-    var tieChoice by remember { mutableStateOf(false) }
+    var tieMode by remember(g.round, g.candidates) { mutableStateOf(false) }
+    val tied = remember(g.round, g.candidates) { mutableStateListOf<Int>() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Vote", style = MaterialTheme.typography.headlineSmall)
         if (g.candidates.isNotEmpty()) {
-            Text("Revote après égalité : seuls " + g.candidates.joinToString(", ") { g.players[it].name } + " peuvent être éliminés.", color = MaterialTheme.colorScheme.secondary)
+            Text("Après égalité : seuls " + g.candidates.joinToString(", ") { g.players[it].name } + " peuvent être éliminés.", color = MaterialTheme.colorScheme.secondary)
         }
-        Text("Après le débat, note le vote de chacun (facultatif), ou touche directement le joueur désigné par la table.")
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Qui vote contre qui ?", style = MaterialTheme.typography.titleSmall)
-                voters.forEach { v ->
-                    Column {
-                        Text(g.players[v].name, fontWeight = FontWeight.SemiBold)
-                        FlowChips(
-                            options = targets.filter { it != v },
-                            label = { g.players[it].name },
-                            selected = votes[v],
-                            onSelect = { if (votes[v] == it) votes.remove(v) else votes[v] = it },
-                        )
-                    }
-                }
-                val counts = Rules.tally(votes)
-                if (counts.isNotEmpty()) {
-                    Text(
-                        "Décompte : " + counts.entries.sortedByDescending { it.value }.joinToString(", ") { g.players[it.key].name + " : " + it.value },
-                        color = MaterialTheme.colorScheme.secondary,
-                    )
-                }
-                Button(
-                    enabled = votes.isNotEmpty(),
-                    onClick = { app.game = Rules.resolveVote(g, votes.toMap()) },
-                    modifier = Modifier.fillMaxWidth(),
-                ) { Text("Valider le vote (" + votes.size + "/" + voters.size + ")") }
-            }
-        }
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Ou éliminer directement :", style = MaterialTheme.typography.titleSmall)
-                targets.forEach { t ->
-                    OutlinedButton(onClick = { app.game = Rules.eliminate(g, t) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Éliminer " + g.players[t].name)
-                    }
+        if (!tieMode) {
+            Text("Après le débat, touche le joueur désigné par la table pour l'éliminer directement.")
+            targets.forEach { t ->
+                OutlinedButton(onClick = { app.game = Rules.eliminate(g, t) }, modifier = Modifier.fillMaxWidth().height(52.dp)) {
+                    Text("Éliminer " + g.players[t].name, fontSize = 17.sp)
                 }
             }
-        }
-    }
-}
-
-@Composable
-fun FlowChips(options: List<Int>, label: (Int) -> String, selected: Int?, onSelect: (Int) -> Unit) {
-    androidx.compose.foundation.layout.FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        options.forEach { o ->
-            androidx.compose.material3.FilterChip(
-                selected = selected == o,
-                onClick = { onSelect(o) },
-                label = { Text(label(o)) },
-            )
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = { tieMode = true }, modifier = Modifier.fillMaxWidth()) { Text("Égalité entre plusieurs joueurs") }
+        } else {
+            Text("Coche les joueurs à égalité (au moins deux). Chacun d'eux redonnera un indice, puis la table éliminera directement l'un d'eux.")
+            targets.forEach { t ->
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = t in tied, onCheckedChange = { if (t in tied) tied.remove(t) else tied.add(t) })
+                    Text(g.players[t].name, fontSize = 17.sp)
+                }
+            }
+            Button(
+                enabled = tied.size >= 2,
+                onClick = { app.game = Rules.declareTie(g, tied.toList()) },
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+            ) { Text("Confirmer l'égalité (" + tied.size + ")") }
+            TextButton(onClick = { tieMode = false; tied.clear() }, modifier = Modifier.fillMaxWidth()) { Text("Annuler") }
         }
     }
 }
@@ -295,9 +264,9 @@ private fun TieScreen(app: AppState, g: GameState) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Égalité !", style = MaterialTheme.typography.headlineSmall)
         Text("Les joueurs à égalité : " + g.candidates.joinToString(", ") { g.players[it].name } + ".")
-        Text("Chacun d'eux redonne un indice pour se défendre, puis la table revote uniquement entre eux.")
-        Button(onClick = { app.game = Rules.tieRevote(g) }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Revoter entre les ex æquo") }
-        Text("Ou la table tranche elle-même :", color = Color.Gray)
+        Text("Chacun d'eux redonne un indice pour se défendre, puis la table élimine directement l'un d'eux.")
+        Button(onClick = { app.game = Rules.tieRevote(g) }, modifier = Modifier.fillMaxWidth().height(52.dp)) { Text("Continuer : éliminer entre les ex æquo") }
+        Text("Ou la table tranche elle-même tout de suite :", color = Color.Gray)
         g.candidates.forEach { t ->
             OutlinedButton(onClick = { app.game = Rules.eliminate(g, t) }, modifier = Modifier.fillMaxWidth()) { Text("Éliminer " + g.players[t].name) }
         }

@@ -44,8 +44,8 @@ En local : `./gradlew testReleaseUnitTest assembleRelease` → `app/build/output
 - Distribution : chacun maintient son doigt sur la carte pour voir son mot en secret (Mr. White voit « Tu es Mr. White »),
   puis passe le téléphone.
 - Tour de description : l'appli affiche l'ordre de parole (Mr. White ne commence jamais).
-- Vote : on peut saisir le vote de chaque joueur (décompte automatique) ou éliminer directement le joueur désigné.
-  En cas d'égalité, les ex æquo redonnent un indice puis on revote entre eux.
+- Vote : on touche directement le joueur désigné par la table pour l'éliminer.
+  En cas d'égalité, on coche les ex æquo : ils redonnent un indice puis la table élimine directement l'un d'eux.
 - Le rôle du joueur éliminé est révélé. Si c'est Mr. White, il propose le mot des civils : s'il trouve, il gagne
   (la table peut accepter une réponse proche).
 - Victoire : les civils gagnent quand tous les undercovers et Mr. White sont éliminés ; les undercovers gagnent quand

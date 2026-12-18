@@ -21,7 +21,7 @@ enum class Phase {
     DESCRIBE,
     /** Vote pour éliminer un joueur. */
     VOTE,
-    /** Égalité : les ex æquo redonnent un indice, puis on revote entre eux. */
+    /** Égalité : les ex æquo redonnent un indice, puis la table élimine directement l'un d'eux. */
     TIE,
     /** Révélation du rôle du joueur éliminé. */
     REVEAL,
@@ -41,8 +41,6 @@ data class GameState(
     val starter: Int = 0,
     /** Joueurs encore candidats lors d'un revote après égalité (vide = tous les vivants). */
     val candidates: List<Int> = emptyList(),
-    /** Votes enregistrés : index du votant -> index du joueur visé. */
-    val votes: Map<Int, Int> = emptyMap(),
     val eliminated: Int? = null,
     val winner: Winner? = null,
     val mrWhiteGuess: String? = null,
@@ -148,33 +146,25 @@ object Rules {
     /** Distribution terminée : on passe au premier tour de description. */
     fun finishDeal(s: GameState): GameState = s.copy(phase = Phase.DESCRIBE)
 
-    fun goToVote(s: GameState): GameState = s.copy(phase = Phase.VOTE, votes = emptyMap())
+    fun goToVote(s: GameState): GameState = s.copy(phase = Phase.VOTE)
 
-    /** Joueurs qui peuvent être éliminés lors du vote en cours. */
+    /** Joueurs qui peuvent être éliminés lors du vote en cours (élimination directe). */
     fun voteTargets(s: GameState): List<Int> =
         if (s.candidates.isEmpty()) aliveIndices(s) else s.candidates.filter { s.players[it].alive }
 
-    /** Comptage : joueur -> nombre de voix. */
-    fun tally(votes: Map<Int, Int>): Map<Int, Int> = votes.values.groupingBy { it }.eachCount()
-
     /**
-     * Dépouille le vote. [votes] : votant -> visé. Retourne l'état suivant :
-     * révélation si un joueur est éliminé, sinon écran d'égalité.
+     * La table annonce une égalité entre plusieurs joueurs ([tied]).
+     * Les ex æquo redonnent un indice, puis l'élimination directe est restreinte à ces joueurs.
+     * Sans effet si moins de deux joueurs encore en jeu sont indiqués.
      */
-    fun resolveVote(s: GameState, votes: Map<Int, Int>): GameState {
-        val counts = tally(votes)
-        if (counts.isEmpty()) return s
-        val max = counts.values.max()
-        val top = counts.filter { it.value == max }.keys.toList()
-        if (top.size > 1) {
-            // en cas de nouvelle égalité entre les mêmes ex æquo, on garde la liste ; sinon on restreint
-            return s.copy(phase = Phase.TIE, candidates = top.sorted(), votes = votes)
-        }
-        return eliminate(s.copy(votes = votes), top[0])
+    fun declareTie(s: GameState, tied: List<Int>): GameState {
+        val list = tied.distinct().filter { it in voteTargets(s) }.sorted()
+        if (list.size < 2) return s
+        return s.copy(phase = Phase.TIE, candidates = list)
     }
 
-    /** Nouvelle chance après égalité : tour d'indices entre les ex æquo, puis revote. */
-    fun tieRevote(s: GameState): GameState = s.copy(phase = Phase.VOTE, votes = emptyMap())
+    /** Après l'égalité : tour d'indices entre les ex æquo, puis élimination directe entre eux. */
+    fun tieRevote(s: GameState): GameState = s.copy(phase = Phase.VOTE)
 
     /** Élimine directement un joueur (choix de la table). */
     fun eliminate(s: GameState, index: Int): GameState {
@@ -221,7 +211,7 @@ object Rules {
             // le joueur suivant (vivant) après l'éliminé commence
             starter = (1..n).map { (eliminated + it) % n }.first { s.players[it].alive }
         }
-        return s.copy(phase = Phase.DESCRIBE, round = s.round + 1, starter = starter, eliminated = null, votes = emptyMap(), candidates = emptyList(), mrWhiteGuess = null)
+        return s.copy(phase = Phase.DESCRIBE, round = s.round + 1, starter = starter, eliminated = null, candidates = emptyList(), mrWhiteGuess = null)
     }
 
     /**

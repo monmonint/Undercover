@@ -341,7 +341,7 @@ fun RulesScreen() {
             "But du jeu" to "Les civils (la majorité) reçoivent tous le même mot. Les undercovers reçoivent un mot proche mais différent, sans savoir qu'ils sont les intrus. Mr. White, facultatif, ne reçoit aucun mot.",
             "Distribution" to "Le téléphone passe de joueur en joueur. Chacun maintient son doigt sur la carte pour voir son mot en secret, puis passe le téléphone.",
             "Descriptions" to "À chaque tour, chacun donne à son tour un seul mot pour décrire le sien : assez précis pour montrer qu'il connaît son mot, assez vague pour ne pas le révéler. L'ordre est affiché par l'appli ; Mr. White ne commence jamais.",
-            "Vote" to "Après le débat, la table vote. Le joueur le plus désigné est éliminé et son rôle est révélé. En cas d'égalité, les ex æquo redonnent un indice puis on revote entre eux.",
+            "Vote" to "Après le débat, touche le joueur désigné par la table pour l'éliminer directement : son rôle est alors révélé. En cas d'égalité, coche les ex æquo : ils redonnent un indice puis la table élimine directement l'un d'eux.",
             "Mr. White éliminé" to "Il a une dernière chance : s'il devine le mot des civils, il gagne la manche.",
             "Victoire" to "Les civils gagnent quand tous les undercovers et Mr. White sont éliminés. Les undercovers gagnent quand les intrus encore en jeu (undercovers + Mr. White) sont aussi nombreux que les civils restants.",
             "Interdits" to "Dire son mot, l'épeler, le mimer ou montrer son écran.",

@@ -73,11 +73,34 @@ class GameTest {
         assertEquals(Phase.REVEAL, lose.phase)
     }
 
-    @Test fun voteTie() {
+    @Test fun directElimination() {
+        val g = Rules.newGame(GameConfig(names(5), 1, false), "Chat" to "Tigre", Random(5))
+        val v = Rules.goToVote(g)
+        assertEquals(Phase.VOTE, v.phase)
+        assertEquals(listOf(0, 1, 2, 3, 4), Rules.voteTargets(v))
+        val civil = v.players.indexOfFirst { it.role == Role.CIVIL }
+        val e = Rules.eliminate(v, civil)
+        assertEquals(Phase.REVEAL, e.phase)
+        assertEquals(civil, e.eliminated)
+        assertFalse(e.players[civil].alive)
+        assertTrue(e.candidates.isEmpty())
+    }
+
+    @Test fun tieThenDirectEliminationBetweenTied() {
         val g = Rules.newGame(GameConfig(names(5), 1, false), "Chat" to "Tigre", Random(5)).copy(phase = Phase.VOTE)
-        val t = Rules.resolveVote(g, mapOf(0 to 1, 1 to 0))
+        // moins de deux joueurs : pas d'égalité
+        assertEquals(Phase.VOTE, Rules.declareTie(g, listOf(1)).phase)
+        val t = Rules.declareTie(g, listOf(2, 0, 2))
         assertEquals(Phase.TIE, t.phase)
-        assertEquals(listOf(0, 1), t.candidates)
+        assertEquals(listOf(0, 2), t.candidates)
+        val back = Rules.tieRevote(t)
+        assertEquals(Phase.VOTE, back.phase)
+        assertEquals(listOf(0, 2), Rules.voteTargets(back))
+        // une nouvelle égalité ne peut concerner que les ex æquo
+        assertEquals(Phase.VOTE, Rules.declareTie(back, listOf(0, 3)).phase)
+        val e = Rules.eliminate(back, 2)
+        assertEquals(2, e.eliminated)
+        assertTrue(e.candidates.isEmpty())
     }
 
     @Test fun importFormats() {
