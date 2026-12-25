@@ -15,6 +15,9 @@ enum class Screen { HOME, SETUP, GAME, WORDS, ABOUT, RULES }
 class AppState(val store: Store) {
     var screen by mutableStateOf(Screen.HOME)
     val names = mutableStateListOf<String>()
+    /** Identifiant stable de chaque ligne de joueur (même position que [names]), pour réordonner la liste. */
+    val nameIds = mutableStateListOf<Int>()
+    private var nextNameId = 0
     var undercovers by mutableStateOf(1)
     var mrWhite by mutableStateOf(false)
     var undercoversManual = false
@@ -33,6 +36,7 @@ class AppState(val store: Store) {
     init {
         val saved = store.loadNames()
         if (saved.size >= Rules.MIN_PLAYERS) names.addAll(saved) else names.addAll(listOf("Joueur 1", "Joueur 2", "Joueur 3", "Joueur 4"))
+        repeat(names.size) { nameIds.add(nextNameId++) }
         mrWhite = store.loadMrWhite()
         val u = store.loadUndercovers()
         undercovers = if (u >= 0) u else Rules.recommendedUndercovers(names.size)
@@ -41,10 +45,20 @@ class AppState(val store: Store) {
 
     fun setCount(n: Int) {
         val c = n.coerceIn(Rules.MIN_PLAYERS, Rules.MAX_PLAYERS)
-        while (names.size < c) names.add("Joueur " + (names.size + 1))
-        while (names.size > c) names.removeAt(names.size - 1)
+        while (names.size < c) { names.add("Joueur " + (names.size + 1)); nameIds.add(nextNameId++) }
+        while (names.size > c) { names.removeAt(names.size - 1); nameIds.removeAt(nameIds.size - 1) }
         if (!undercoversManual) undercovers = Rules.recommendedUndercovers(c)
         clampUndercovers()
+    }
+
+    /** Déplace le joueur [from] à la position [to] (ordre autour de la table). */
+    fun movePlayer(from: Int, to: Int) {
+        if (from == to || from !in names.indices || to !in names.indices) return
+        val n = names.removeAt(from)
+        names.add(to, n)
+        val id = nameIds.removeAt(from)
+        nameIds.add(to, id)
+        setupError = null
     }
 
     fun clampUndercovers() {

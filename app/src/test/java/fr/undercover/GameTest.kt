@@ -29,6 +29,49 @@ class GameTest {
         assertNotEquals(Role.MR_WHITE, g.players[Rules.speakingOrder(g)[0]].role)
     }
 
+    @Test fun firstSpeakerIsRandomButNeverMrWhite() {
+        val n = 5
+        val startsBySeat = IntArray(n)
+        val games = 3000
+        for (seed in 0 until games) {
+            val g = Rules.newGame(GameConfig(names(n), 1, true), "Chat" to "Tigre", Random(seed))
+            val first = Rules.speakingOrder(g)[0]
+            assertNotEquals("Mr. White ne commence jamais", Role.MR_WHITE, g.players[g.starter].role)
+            assertNotEquals("Mr. White ne commence jamais", Role.MR_WHITE, g.players[first].role)
+            assertEquals(g.starter, first)
+            startsBySeat[first]++
+        }
+        // chaque place commence parfois : le premier joueur est bien tiré au hasard
+        // (une place occupée par Mr. White sur certaines manches commence moins souvent, mais pas jamais)
+        startsBySeat.forEach { assertTrue("place jamais tirée : " + startsBySeat.toList(), it > 0) }
+        assertTrue("tirage peu varié : " + startsBySeat.toList(), startsBySeat.count { it > games / (n * 4) } >= n - 1)
+    }
+
+    @Test fun mrWhiteIsPushedBackIfHeWouldStartALaterRound() {
+        val players = listOf(
+            fr.undercover.game.Player("A", Role.CIVIL, "Chat"),
+            fr.undercover.game.Player("B", Role.MR_WHITE, null),
+            fr.undercover.game.Player("C", Role.UNDERCOVER, "Tigre"),
+            fr.undercover.game.Player("D", Role.CIVIL, "Chat"),
+            fr.undercover.game.Player("E", Role.CIVIL, "Chat"),
+            fr.undercover.game.Player("F", Role.CIVIL, "Chat"),
+        )
+        // A est éliminé : le joueur vivant suivant serait B (Mr. White), qui est repoussé en fin d'ordre
+        val g = fr.undercover.game.GameState(players, "Chat", "Tigre", Phase.DESCRIBE, starter = 0)
+        val e = Rules.eliminate(g, 0)
+        assertEquals(Phase.REVEAL, e.phase)
+        val next = Rules.nextRound(e)
+        assertEquals(1, next.starter)
+        assertEquals(listOf(2, 3, 4, 5, 1), Rules.speakingOrder(next))
+        assertNotEquals(Role.MR_WHITE, next.players[Rules.speakingOrder(next)[0]].role)
+    }
+
+    @Test fun playerOrderFollowsSetupOrder() {
+        val order = listOf("Zoé", "Amir", "Lina", "Marc", "Nina")
+        val g = Rules.newGame(GameConfig(order, 1, true), "Chat" to "Tigre", Random(9))
+        assertEquals(order, g.players.map { it.name })
+    }
+
     @Test fun validation() {
         assertNotNull(Rules.validate(GameConfig(names(2), 1, false)))
         assertNotNull(Rules.validate(GameConfig(names(4), 2, false)))

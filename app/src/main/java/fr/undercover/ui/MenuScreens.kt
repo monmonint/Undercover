@@ -3,7 +3,9 @@ package fr.undercover.ui
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +15,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -30,6 +37,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -81,16 +90,16 @@ fun SetupScreen(app: AppState) {
                     Spacer(Modifier.width(8.dp))
                     OutlinedButton(onClick = { app.setCount(app.names.size + 1) }, enabled = app.names.size < Rules.MAX_PLAYERS) { Text("+", fontSize = 20.sp) }
                 }
-                app.names.forEachIndexed { i, n ->
-                    OutlinedTextField(
-                        value = n,
-                        onValueChange = { app.names[i] = it; app.setupError = null },
-                        label = { Text("Joueur " + (i + 1)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                app.names.indices.toList().forEach { i ->
+                    key(app.nameIds[i]) {
+                        PlayerOrderRow(app, i)
+                    }
                 }
-                Text("Les joueurs sont dans l'ordre où vous êtes assis.", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                Text(
+                    "Les joueurs sont dans l'ordre où vous êtes assis. Pour changer l'ordre : flèches ▲ ▼, ou maintiens la poignée ≡ et fais glisser.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.Gray,
+                )
             }
         }
         Card(Modifier.fillMaxWidth()) {
@@ -122,6 +131,81 @@ fun SetupScreen(app: AppState) {
         }
         app.setupError?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Button(onClick = { app.startGame() }, modifier = Modifier.fillMaxWidth().height(60.dp)) { Text("Distribuer les mots", fontSize = 20.sp) }
+    }
+}
+
+
+/**
+ * Une ligne de joueur sur l'écran de préparation : poignée ≡ (maintenir puis glisser pour déplacer), nom, flèches ▲ ▼.
+ * Le glissement se fait sur la poignée uniquement, pour ne pas gêner le défilement de la page ni la saisie du nom.
+ */
+@Composable
+private fun PlayerOrderRow(app: AppState, i: Int) {
+    val id = app.nameIds[i]
+    val density = LocalDensity.current
+    val spacingPx = with(density) { 8.dp.toPx() }
+    var rowHeightPx by remember { mutableStateOf(0) }
+    var dragOffset by remember { mutableStateOf(0f) }
+    var dragging by remember { mutableStateOf(false) }
+    val currentIndex by rememberUpdatedState(i)
+
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .onSizeChanged { rowHeightPx = it.height }
+            .zIndex(if (dragging) 1f else 0f)
+            .graphicsLayer { translationY = if (dragging) dragOffset else 0f },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .width(44.dp)
+                .height(56.dp)
+                .pointerInput(id) {
+                    detectDragGesturesAfterLongPress(
+                        onDragStart = { dragging = true; dragOffset = 0f },
+                        onDragEnd = { dragging = false; dragOffset = 0f },
+                        onDragCancel = { dragging = false; dragOffset = 0f },
+                        onDrag = { change, amount ->
+                            change.consume()
+                            dragOffset += amount.y
+                            val step = rowHeightPx + spacingPx
+                            if (step > 0f) {
+                                var idx = currentIndex
+                                while (dragOffset > step / 2f && idx < app.names.size - 1) {
+                                    app.movePlayer(idx, idx + 1)
+                                    idx++
+                                    dragOffset -= step
+                                }
+                                while (dragOffset < -step / 2f && idx > 0) {
+                                    app.movePlayer(idx, idx - 1)
+                                    idx--
+                                    dragOffset += step
+                                }
+                            }
+                        },
+                    )
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("≡", fontSize = 28.sp, color = if (dragging) MaterialTheme.colorScheme.primary else Color.Gray)
+        }
+        OutlinedTextField(
+            value = app.names[i],
+            onValueChange = { v ->
+                val idx = app.nameIds.indexOf(id)
+                if (idx >= 0) { app.names[idx] = v; app.setupError = null }
+            },
+            label = { Text("Joueur " + (i + 1)) },
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        IconButton(onClick = { val idx = app.nameIds.indexOf(id); app.movePlayer(idx, idx - 1) }, enabled = i > 0) {
+            Text("▲", fontSize = 20.sp, color = if (i > 0) MaterialTheme.colorScheme.primary else Color.LightGray)
+        }
+        IconButton(onClick = { val idx = app.nameIds.indexOf(id); app.movePlayer(idx, idx + 1) }, enabled = i < app.names.size - 1) {
+            Text("▼", fontSize = 20.sp, color = if (i < app.names.size - 1) MaterialTheme.colorScheme.primary else Color.LightGray)
+        }
     }
 }
 
@@ -340,7 +424,7 @@ fun RulesScreen() {
         val rules = listOf(
             "But du jeu" to "Les civils (la majorité) reçoivent tous le même mot. Les undercovers reçoivent un mot proche mais différent, sans savoir qu'ils sont les intrus. Mr. White, facultatif, ne reçoit aucun mot.",
             "Distribution" to "Le téléphone passe de joueur en joueur. Chacun maintient son doigt sur la carte pour voir son mot en secret, puis passe le téléphone.",
-            "Descriptions" to "À chaque tour, chacun donne à son tour un seul mot pour décrire le sien : assez précis pour montrer qu'il connaît son mot, assez vague pour ne pas le révéler. L'ordre est affiché par l'appli ; Mr. White ne commence jamais.",
+            "Descriptions" to "À chaque tour, chacun donne à son tour un seul mot pour décrire le sien : assez précis pour montrer qu'il connaît son mot, assez vague pour ne pas le révéler. L'ordre est affiché par l'appli ; au premier tour, le joueur qui commence est tiré au hasard parmi les joueurs qui ne sont pas Mr. White. Mr. White ne commence jamais.",
             "Vote" to "Après le débat, touche le joueur désigné par la table pour l'éliminer directement : son rôle est alors révélé. En cas d'égalité, coche les ex æquo : ils redonnent un indice puis la table élimine directement l'un d'eux.",
             "Mr. White éliminé" to "Il a une dernière chance : s'il devine le mot des civils, il gagne la manche.",
             "Victoire" to "Les civils gagnent quand tous les undercovers et Mr. White sont éliminés. Les undercovers gagnent quand les intrus encore en jeu (undercovers + Mr. White) sont aussi nombreux que les civils restants.",

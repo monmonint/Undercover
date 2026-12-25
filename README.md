@@ -39,11 +39,11 @@ En local : `./gradlew testReleaseUnitTest assembleRelease` → `app/build/output
 
 ## Le jeu
 
-- Réglages : nombre de joueurs (3 à 20), noms, nombre d'undercovers (conseillé automatiquement), Mr. White activé ou non.
+- Réglages : nombre de joueurs (3 à 20), noms (ordre modifiable avec les flèches ▲ ▼ ou en glissant la poignée ≡), nombre d'undercovers (conseillé automatiquement), Mr. White activé ou non.
   Les civils doivent rester majoritaires au départ.
 - Distribution : chacun maintient son doigt sur la carte pour voir son mot en secret (Mr. White voit « Tu es Mr. White »),
   puis passe le téléphone.
-- Tour de description : l'appli affiche l'ordre de parole (Mr. White ne commence jamais).
+- Tour de description : l'appli affiche l'ordre de parole. Au premier tour, le joueur qui commence est tiré au hasard parmi les joueurs qui ne sont pas Mr. White (Mr. White ne commence jamais).
 - Vote : on touche directement le joueur désigné par la table pour l'éliminer.
   En cas d'égalité, on coche les ex æquo : ils redonnent un indice puis la table élimine directement l'un d'eux.
 - Le rôle du joueur éliminé est révélé. Si c'est Mr. White, il propose le mot des civils : s'il trouve, il gagne
